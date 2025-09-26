@@ -377,8 +377,8 @@ function updateShareLink(_0x15a08f, _0x5ed635, _0x278e22) {
   };
   const _0x84d1d9 = JSON.stringify(_0x3114ef);
   const _0x172700 = encodeData(_0x84d1d9);
-  // Luôn chuyển sang index.html thay vì giữ nguyên trang hiện tại
-  const _0x59e0ff = new URL("./index.html", window.location.href);
+  // Luôn chuyển sang result.html thay vì giữ nguyên trang hiện tại
+  const _0x59e0ff = new URL("./result.html", window.location.href);
   _0x59e0ff.hash = "id=" + _0x172700;
   shareLinkEl.textContent = _0x59e0ff.toString();
   shareLinkEl.href = _0x59e0ff.toString();
@@ -567,8 +567,8 @@ startBtn.addEventListener("click", () => {
   };
   const _0x183d8c = JSON.stringify(_0x5f02f7);
   const _0x355e21 = encodeData(_0x183d8c);
-  // Luôn chuyển sang index.html thay vì giữ nguyên trang hiện tại
-  const _0x5ace59 = new URL("./index.html", window.location.href);
+  // Luôn chuyển sang result.html thay vì giữ nguyên trang hiện tại
+  const _0x5ace59 = new URL("./result.html", window.location.href);
 
   _0x5ace59.hash = "id=" + _0x355e21;
   shareLinkEl.style.display = "none";

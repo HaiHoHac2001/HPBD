@@ -2,183 +2,365 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Lovely</title>
-  <link rel="icon" href="./assets/img/icon1.png" type="image/png">
-  <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@100..800&display=swap" rel="stylesheet">
-
-  <style>
-      .HPBD-text {
-        display: inline-block;
-        padding: 12px 28px;
-        background: linear-gradient(135deg, #ff7da1, #ff4e84);
-        color: #fff;
-        font-size: 17px;
-        font-weight: bold;
-        font-family: "Playpen Sans", cursive, sans-serif;
-        border-radius: 14px;
-        text-decoration: none;
-        cursor: pointer;
-
-        /* Hiệu ứng neon */
-        box-shadow: 0 0 8px rgba(255, 112, 148, 0.6), 
-                    0 0 16px rgba(255, 112, 148, 0.4);
-
-        animation: glow 2.2s ease-in-out infinite alternate;
-
-        /* Giữ center giữa màn hình */
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        z-index: 1000;
-        text-align: center;
-      }
-
-      @keyframes glow {
-        0% {
-          box-shadow: 0 0 8px rgba(255, 112, 148, 0.5), 
-                      0 0 16px rgba(255, 112, 148, 0.3);
-          text-shadow: 0 0 2px rgba(255, 200, 220, 0.4);
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Happy birthday cục cưng 💖</title>
+    <link rel="icon" href="./assets/img/icon1.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@100..800&display=swap" rel="stylesheet">
+    <style>
+        .spinner {
+            border: 8px solid #f3f3f3;
+            border-top: 8px solid #ff7094;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1.2s linear infinite;
+            margin-bottom: 15px;
         }
-        100% {
-          box-shadow: 0 0 16px rgba(255, 112, 148, 0.8), 
-                      0 0 32px rgba(255, 112, 148, 0.6),
-                      0 0 48px rgba(255, 180, 200, 0.5);
-          text-shadow: 0 0 6px rgba(255, 200, 220, 0.9);
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
         }
-      }
 
-      .HPBD-text:hover {
-        transform: translate(-50%, -50%) scale(1.07);
-        background: linear-gradient(135deg, #ff4e84, #ff7da1);
-      }
-
-      .HPBD-text:active {
-        transform: translate(-50%, -50%) scale(0.95);
-      }
-
-      /* Responsive Design */
-      @media (max-width: 768px) {
-        .HPBD-text {
-          font-size: 14px;
-          padding: 10px 20px;
-          max-width: 90%;
-          word-wrap: break-word;
+        .loading-text::after {
+            content: '';
+            display: inline-block;
+            animation: dots 1.5s steps(3, end) infinite;
         }
-        
+
+        @keyframes dots {
+
+            0%,
+            20% {
+                content: '';
+            }
+
+            40% {
+                content: '.';
+            }
+
+            60% {
+                content: '..';
+            }
+
+            80%,
+            100% {
+                content: '...';
+            }
+        }
+
         #ui {
-          width: 95%;
-          max-width: 400px;
-          padding: 15px;
-          margin: 10px auto;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            padding: 25px 20px;
+            background: linear-gradient(145deg, #fff1f5, #f0f7ff);
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(255, 112, 148, 0.25);
+            font-family: "Playpen Sans", cursive, sans-serif;
+            text-align: left;
+            z-index: 1000;
+            max-height: 90vh;
+            overflow-y: auto;
         }
-        
-        #ui textarea {
-          width: 100%;
-          min-height: 60px;
-          font-size: 14px;
-        }
-        
-        #ui select {
-          width: 100%;
-          font-size: 14px;
-        }
-        
-        #buttonContainer {
-          flex-direction: column;
-          gap: 8px;
-        }
-        
-        #buttonContainer button {
-          width: 100%;
-          padding: 12px;
-          font-size: 14px;
-        }
-      }
 
-      @media (max-width: 480px) {
-        .HPBD-text {
-          font-size: 12px;
-          padding: 8px 16px;
+        /* Tiêu đề */
+        #ui h1 {
+            text-align: center;
+            color: #ff7094;
+            font-size: 22px;
+            margin-bottom: 20px;
         }
-        
-        #ui {
-          width: 98%;
-          padding: 10px;
-        }
-        
-        #ui textarea {
-          min-height: 50px;
-          font-size: 12px;
-        }
-        
-        #ui select {
-          font-size: 12px;
-        }
-        
-        #buttonContainer button {
-          font-size: 12px;
-          padding: 10px;
-        }
-      }
 
-  </style>
+        /* Label */
+        #ui label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #444;
+            margin: 8px 0 5px;
+            display: block;
+        }
+
+        /* Textarea */
+        #ui textarea {
+            width: 100%;
+            min-height: 70px;
+            background: #fff;
+            border: 1px solid #ffd2dd;
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 14px;
+            color: #444;
+            font-family: "Courier New", monospace;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        #ui textarea:focus {
+            border-color: #ff7094;
+            outline: none;
+            box-shadow: 0 0 6px rgba(255, 112, 148, 0.3);
+        }
+
+        /* Nút upload ảnh */
+        .custom-upload-button {
+            display: inline-block;
+            padding: 10px 18px;
+            background: #ffb6c1;
+            border-radius: 10px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            text-align: center;
+            margin: 5px 0;
+            transition: 0.3s ease;
+            box-shadow: 0 4px 10px rgba(255, 112, 148, 0.3);
+        }
+
+        .custom-upload-button:hover {
+            background: #ff92a8;
+        }
+
+        /* Select */
+        #musicSelector {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #ffd2dd;
+            border-radius: 12px;
+            background: white;
+            font-size: 14px;
+            color: #444;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+
+        #musicSelector:focus {
+            border-color: #ff7094;
+            box-shadow: 0 0 6px rgba(255, 112, 148, 0.3);
+            outline: none;
+        }
+
+        /* Button */
+        #buttonContainer button {
+            width: 100%;
+            padding: 12px 0;
+            background: linear-gradient(135deg, #ff7094, #ff477e);
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 112, 148, 0.5);
+        }
+
+        #buttonContainer button:hover {
+            background: linear-gradient(135deg, #ff477e, #ff7094);
+            transform: translateY(-2px);
+        }
+
+        #buttonContainer button:active {
+            transform: scale(0.96);
+        }
+
+        /* Link chia sẻ */
+        #shareLink {
+            display: block;
+            margin-top: 12px;
+            text-align: center;
+            font-size: 14px;
+            color: #42a5f5;
+            text-decoration: underline;
+            word-break: break-all;
+        }
+
+        /* QR frame */
+        .heart-frame {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .info-text {
+            color: #ff7094;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            #ui {
+                width: 95%;
+                max-width: 450px;
+                padding: 20px 15px;
+                margin: 10px auto;
+            }
+            
+            #ui h1 {
+                font-size: 18px;
+                margin-bottom: 15px;
+            }
+            
+            #ui textarea {
+                min-height: 60px;
+                font-size: 14px;
+            }
+            
+            #ui select {
+                font-size: 14px;
+            }
+            
+            #buttonContainer button {
+                font-size: 14px;
+                padding: 12px;
+            }
+            
+            .custom-upload-button {
+                font-size: 14px;
+                padding: 10px 16px;
+            }
+            
+            #captcha-popup > div {
+                max-width: 90%;
+                padding: 20px 15px;
+            }
+            
+            #captcha-code {
+                font-size: 24px;
+                letter-spacing: 3px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #ui {
+                width: 98%;
+                padding: 15px 10px;
+            }
+            
+            #ui h1 {
+                font-size: 16px;
+                margin-bottom: 12px;
+            }
+            
+            #ui textarea {
+                min-height: 50px;
+                font-size: 12px;
+            }
+            
+            #ui select {
+                font-size: 12px;
+            }
+            
+            #buttonContainer button {
+                font-size: 12px;
+                padding: 10px;
+            }
+            
+            .custom-upload-button {
+                font-size: 12px;
+                padding: 8px 14px;
+            }
+            
+            #captcha-popup > div {
+                padding: 15px 10px;
+            }
+            
+            #captcha-code {
+                font-size: 20px;
+                letter-spacing: 2px;
+            }
+            
+            #captcha-input {
+                font-size: 14px;
+            }
+        }
+    </style>
 </head>
 
 <body>
-  <a class="HPBD-text" href="javascript:void(0);">Lời chúc here...</a>
-  <div id="ui" style="display: none;">
-    <textarea id="inputText"></textarea><br />
-    <textarea id="imageLinks"></textarea><br />
-    <label>Chọn nhạc:</label>
-    <select id="musicSelector">
-      <option value="">-- Không chọn --</option>
-      <option value="./music/p.mp3">Phép màu</option>
-      <option value="./music/e.mp3">Lễ đường</option>
-      <option value="./music/d.mp3">Kỵ sĩ và ánh sao</option>
-      <option value="./music/s.mp3">Có chắc yêu là đây</option>
-    </select><br />
-    <div id="buttonContainer">
-      <button id="startBtn">Tạo link</button>
-      <button id="qrBtn">Tạo QR</button>
+    <div id="loading-screen">
+        <div class="spinner"></div>
+        <div id="loading-text">Loading</div>
+    </div>
+    <canvas id="Canva"></canvas>
+
+    <div id="ui">
+        <h1>💌 Gửi lời nhắn</h1>
+
+        <label>Thêm lời nhắn (mỗi câu một dòng):</label><br />
+        <textarea id="inputText">Anh yêu em❤</textarea><br />
+
+        <label>Thêm link ảnh (nhập tối đa 3-5 ảnh):</label><br />
+        <div for="upload-imgbb" class="custom-upload-button">📷 Upload ảnh</div>
+        <input type="file" id="upload-imgbb" accept="image/*" multiple hidden><br />
+
+        <textarea id="imageLinks"></textarea><br />
+
+        <label>Chọn nhạc:</label>
+        <select id="musicSelector">
+            <option value="">-- Không chọn --</option>
+            <option value="./assets/music/p.mp3">Phép màu</option>
+            <option value="./assets/music/e.mp3">Lễ đường</option>
+            <option value="./assets/music/d.mp3">Kỵ sĩ và ánh sao</option>
+            <option value="./assets/music/s.mp3">Có chắc yêu là đây</option>
+        </select><br />
+
+        <div id="buttonContainer">
+            <button id="startBtn">✨ Tạo link</button>
+        </div>
+
+        <div id="donateQR" style="display: none; margin-top: 10px; text-align: center;">
+            <p>Đang tạo link...</p>
+        </div>
+
+        <a id="shareLink" target="_blank" title="Click để mở link trong tab mới"></a>
+
+        <div class="heart-frame" style="display:none; margin-top:10px;">
+            <canvas id="finalCanvas" width="500" height="500"></canvas>
+            <button id="downloadBtn" class="info-text">Tải ảnh QR</button>
+            <img id="downloadPreview" style="display:none; width:100%; margin-top:10px;" />
+        </div>
     </div>
 
-    <div id="donateQR" style="display: none; margin-top: 10px; text-align: center;">
-      <p>Đang tạo link...</p>
+    <div id="captcha-popup">
+        <div>
+            <h3>Vui lòng nhập CAPTCHA</h3>
+            <div style="margin:15px 0; display: flex; align-items: center; gap: 10px;">
+                <span id="captcha-code"></span>
+                <button id="refresh-captcha" title="Làm mới CAPTCHA">🔄</button>
+            </div>
+            <input type="text" id="captcha-input" placeholder="Nhập mã xác thực.." autocomplete="off" />
+            <div id="captcha-error"></div>
+            <button id="captcha-submit">Xác nhận</button>
+        </div>
     </div>
-    <a id="shareLink" target="_blank"></a>
-    <button id="donateBtn">
-      Donate
-    </button>
-    <div id="donateModal">
-      <div>
-        <button id="closeDonateModal">
-          &times;
-        </button>
-      </div>
     </div>
-
-    <div class="heart-frame" style="display:none; margin-top:10px;">
-      <canvas id="finalCanvas" width="500" height="500"></canvas>
-      <button id="downloadBtn" class="info-text">Tải ảnh QR</button>
-      <img id="downloadPreview" style="display:none; width:100%; margin-top:10px;" />
-    </div>
-  </div>
-  </div>
-  <script>
-    // Tạo URL dạng bank (ví dụ) - sử dụng URL hiện tại
-    const bankUrl = new URL("./haiho/index.html", window.location.href);
-
-    // Bắt sự kiện click -> mở tab mới
-    document.querySelector(".HPBD-text").addEventListener("click", (e) => {
-      e.preventDefault(); // chặn mặc định
-      window.open(bankUrl.toString(), "_blank"); // mở tab mới
-    });
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
-  <script src="./assets/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+    <script src="./assets/script.js"></script>
+    <script>
+        const loadingText = document.getElementById("loading-text");
+        let dots = 0x0;
+        const loadingInterval = setInterval(() => {
+            dots = (dots + 0x1) % 0x4;
+            loadingText.textContent = "Loading" + '.'.repeat(dots);
+        }, 50);
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                clearInterval(loadingInterval);
+                document.getElementById("loading-screen").style.display = "none";
+                document.getElementById('main-content').style.display = "block";
+            }, 100);
+        });
+    </script>
 </body>
 
 </html>

@@ -13,20 +13,21 @@ Một ứng dụng web tạo lời chúc 3D với hiệu ứng đẹp mắt, nh�
 
 ## 🚀 Cách sử dụng
 
-1. Mở `index.html` trong trình duyệt
+1. Mở `index.html` trong trình duyệt (trang tạo lời chúc)
 2. Nhập lời chúc và thêm ảnh
 3. Chọn nhạc nền
 4. Tạo link chia sẻ
 5. Chia sẻ với người thân!
+6. Người nhận sẽ thấy `result.html` (trang hiển thị lời chúc 3D)
 
 ## 📁 Cấu trúc thư mục
 
 ```
 Textlove-main/
-├── index.html          # Trang chính
-├── input.html          # Trang tạo lời chúc
+├── index.html          # Trang tạo lời chúc (entry point)
+├── result.html         # Trang hiển thị lời chúc 3D
 ├── haiho/
-│   └── index.html      # Trang hiển thị lời chúc
+│   └── index.html      # Trang hiển thị lời chúc (alternative)
 ├── assets/
 │   ├── script.js       # JavaScript chính
 │   ├── music/          # File nhạc
@@ -66,7 +67,7 @@ git clone <repository-url>
 cd Textlove-main
 ```
 
-2. Mở `index.html` trong trình duyệt
+2. Mở `index.html` trong trình duyệt (trang tạo lời chúc)
 
 ## 📄 License
 
