@@ -384,6 +384,14 @@ function updateShareLink(_0x15a08f, _0x5ed635, _0x278e22) {
   shareLinkEl.href = _0x59e0ff.toString();
   shareLinkEl.title = "Click để mở link trong tab mới";
   shareLinkEl.style.display = "inline-block";
+  
+  // Tắt nhạc khi user click vào link
+  shareLinkEl.addEventListener('click', () => {
+    if (audio) {
+      audio.pause();
+      audio = null;
+    }
+  });
 }
 function loadFromURL() {
   const _0x5431dc = getDataFromURL();
@@ -579,6 +587,14 @@ startBtn.addEventListener("click", () => {
     shareLinkEl.title = "Click để mở link trong tab mới";
     shareLinkEl.style.display = "inline-block";
     document.getElementById("donateQR").style.display = "none";
+    
+    // Tắt nhạc khi user click vào link
+    shareLinkEl.addEventListener('click', () => {
+      if (audio) {
+        audio.pause();
+        audio = null;
+      }
+    });
   }, 100);
 });
 animate();
